@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OffGrid - Men's Collection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- AOS CSS for animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Custom styles for Men's Section */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            padding-top: 76px; /* Account for fixed navbar */
+        }
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/men-clothes-hero.avif') center/cover no-repeat;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+        }
+        .category-section {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        .category-section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            height: 100%;
+        }
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .product-card .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        .product-card .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card .card-title {
+            font-size: 1.25rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .product-card .card-text {
+            flex-grow: 1;
+            color: #666;
+            font-size: 0.95rem;
+        }
+        .product-card .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+        .btn-add-to-cart {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .btn-add-to-cart:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            color: white;
+        }
+        /* Cart notification */
+        .cart-notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1050;
+            display: none;
+        }
+        /* Smooth scroll for navbar links */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            .hero-section p {
+                font-size: 1rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            body {
+                padding-top: 66px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top" data-bs-theme="light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home">
+                <img src="images/logo.png" alt="Logo" style="height:40px; width:40px; margin-right:10px; border-radius: 8px;">
+            </a>
+            <code>Men's Collection</code>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">All</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Men's</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Women's</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search Men's Collection" aria-label="Search">
+                    <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+                <div class="ms-3">
+                    <button class="btn btn-outline-success position-relative" onclick="viewCart()">
+                        <i class="bi bi-cart3"></i> Cart
+                        <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Notification -->
+    <div class="alert alert-success cart-notification" role="alert">
+        <i class="bi bi-check-circle-fill"></i> Item added to cart!
+    </div>
+
+    <!-- Hero Section for Men's Collection -->
+    <section id="home" class="hero-section" style="background-image: url('images/bgmen.jpeg'); background-size: cover; background-position: center; background-repeat: no-repeat; position: relative;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <h1>Men's Collection</h1>
+                    <p class="lead">Discover premium men's apparel and accessories designed for style, comfort, and sustainability. Explore our curated selection across various categories.</p>
+                    <a href="#shirts" class="btn btn-primary btn-lg mt-3">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shirts Category Section -->
+    <section id="shirts" class="category-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Shirts</h2>
+                <p>Elevate your wardrobe with our collection of classic and modern shirts, perfect for any occasion.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card product-card h-100">
+                        <img src="images/bd.jpeg" class="card-img-top" alt="Classic Button-Down Shirt">
+                        <div class="card-body">
+                            <h5 class="card-title">Classic Button-Down Shirt</h5>
+                            <p class="card-text">Timeless cotton shirt with a slim fit, ideal for office or casual outings.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$45.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Classic Button-Down Shirt', 45.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card product-card h-100">
+                        <img src="images/Oxford.jpeg" class="card-img-top" alt="Oxford Shirt">
+                        <div class="card-body">
+                            <h5 class="card-title">Oxford Shirt</h5>
+                            <p class="card-text">Breathable oxford fabric for all-day comfort, available in multiple colors.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$50.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Oxford Shirt', 50.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card product-card h-100">
+                        <img src="images/linen.jpeg" class="card-img-top" alt="Linen Shirt">
+                        <div class="card-body">
+                            <h5 class="card-title">Linen Shirt</h5>
+                            <p class="card-text">Lightweight linen for summer vibes, relaxed fit with rolled sleeves option.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$55.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Linen Shirt', 55.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card product-card h-100">
+                        <img src="images/fl.jpeg" class="card-img-top" alt="Flannel Shirt">
+                        <div class="card-body">
+                            <h5 class="card-title">Flannel Shirt</h5>
+                            <p class="card-text">Cozy flannel for cooler days, plaid patterns for a rugged look.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$48.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Flannel Shirt', 48.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- T-Shirts Category Section -->
+    <section id="tshirts" class="category-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>T-Shirts</h2>
+                <p>Comfortable and versatile T-shirts for everyday wear, from graphic prints to plain basics.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card product-card h-100">
+                        <img src="images/gft.jpeg" class="card-img-top" alt="Graphic T-Shirt">
+                        <div class="card-body">
+                            <h5 class="card-title">Graphic T-Shirt</h5>
+                            <p class="card-text">Bold graphic design on soft cotton, perfect for casual style.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$25.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Graphic T-Shirt', 25.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card product-card h-100">
+                        <img src="images/plain.jpeg" class="card-img-top" alt="Plain Crew Neck">
+                        <div class="card-body">
+                            <h5 class="card-title">Plain Crew Neck T-Shirt</h5>
+                            <p class="card-text">Essential plain tee in various colors, breathable and durable.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$20.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Plain Crew Neck T-Shirt', 20.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card product-card h-100">
+                        <img src="images/vneck.jpeg" class="card-img-top" alt="V-Neck T-Shirt">
+                        <div class="card-body">
+                            <h5 class="card-title">V-Neck T-Shirt</h5>
+                            <p class="card-text">Slim-fit V-neck for a modern look, moisture-wicking fabric.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$22.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('V-Neck T-Shirt', 22.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card product-card h-100">
+                        <img src="images/perfo.jpeg" class="card-img-top" alt="Performance T-Shirt">
+                        <div class="card-body">
+                            <h5 class="card-title">Performance T-Shirt</h5>
+                            <p class="card-text">Athletic tee with quick-dry material for workouts.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$28.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Performance T-Shirt', 28.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shoes Category Section -->
+    <section id="shoes" class="category-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Shoes</h2>
+                <p>Step into quality with our range of formal and casual shoes built for comfort and style.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card product-card h-100">
+                        <img src="images/loafer.jpeg" class="card-img-top" alt="Leather Loafers">
+                        <div class="card-body">
+                            <h5 class="card-title">Leather Loafers</h5>
+                            <p class="card-text">Elegant leather loafers for professional settings, polished finish.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$80.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Leather Loafers', 80.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card product-card h-100">
+                        <img src="images/cas.jpeg" class="card-img-top" alt="Casual Derby Shoes">
+                        <div class="card-body">
+                            <h5 class="card-title">Casual Derby Shoes</h5>
+                            <p class="card-text">Versatile derby shoes with cushioned insoles for daily wear.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$70.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Casual Derby Shoes', 70.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card product-card h-100">
+                        <img src="images/chelsea.jpeg" class="card-img-top" alt="Chelsea Boots">
+                        <div class="card-body">
+                            <h5 class="card-title">Chelsea Boots</h5>
+                            <p class="card-text">Sleek ankle boots with elastic sides for easy wear.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$90.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Chelsea Boots', 90.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card product-card h-100">
+                        <img src="images/sneak.jpeg" class="card-img-top" alt="Formal Oxfords">
+                        <div class="card-body">
+                            <h5 class="card-title">Casual Sneakers</h5>
+                            <p class="card-text">Lightweight running sneakers with cushioned sole for all-day wear.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$120.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Formal Oxfords', 120.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sneakers Category Section -->
+    <section id="sneakers" class="category-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Sneakers</h2>
+                <p>Casual and athletic sneakers for everyday comfort and style.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card product-card h-100">
+                        <img src="images/run.jpeg" class="card-img-top" alt="Running Sneakers">
+                        <div class="card-body">
+                            <h5 class="card-title">Running Sneakers</h5>
+                            <p class="card-text">Lightweight running shoes with cushioning for optimal performance.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$65.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Running Sneakers', 65.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card product-card h-100">
+                        <img src="images/casual.jpeg" class="card-img-top" alt="Casual Sneakers">
+                        <div class="card-body">
+                            <h5 class="card-title">Casual Sneakers</h5>
+                            <p class="card-text">Everyday sneakers with comfortable design and versatile style.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$55.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Casual Sneakers', 55.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card product-card h-100">
+                        <img src="images/top.jpeg" class="card-img-top" alt="High-Top Sneakers">
+                        <div class="card-body">
+                            <h5 class="card-title">High-Top Sneakers</h5>
+                            <p class="card-text">Street-style high-tops with ankle support and bold designs.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$75.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('High-Top Sneakers', 75.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card product-card h-100">
+                        <img src="images/mini.jpeg" class="card-img-top" alt="Minimalist Sneakers">
+                        <div class="card-body">
+                            <h5 class="card-title">Minimalist Sneakers</h5>
+                            <p class="card-text">Clean, simple design for a modern, understated look.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$60.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Minimalist Sneakers', 60.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessories Category Section -->
+    <section id="accessories" class="category-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Accessories</h2>
+                <p>Complete your look with our selection of men's accessories.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card product-card h-100">
+                        <img src="images/belt.jpeg" class="card-img-top" alt="Leather Belt">
+                        <div class="card-body">
+                            <h5 class="card-title">Leather Belt</h5>
+                            <p class="card-text">Genuine leather belt with classic buckle design.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$35.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Leather Belt', 35.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card product-card h-100">
+                        <img src="images/sun.jpeg" class="card-img-top" alt="Sunglasses">
+                        <div class="card-body">
+                            <h5 class="card-title">Sunglasses</h5>
+                            <p class="card-text">UV protection sunglasses with modern frame design.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$45.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Sunglasses', 45.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card product-card h-100">
+                        <img src="images/class.jpeg" class="card-img-top" alt="Watch">
+                        <div class="card-body">
+                            <h5 class="card-title">Classic Watch</h5>
+                            <p class="card-text">Elegant timepiece with leather strap and water resistance.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$150.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Classic Watch', 150.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card product-card h-100">
+                        <img src="images/wallett.jpeg" class="card-img-top" alt="Wallet">
+                        <div class="card-body">
+                            <h5 class="card-title">Leather Wallet</h5>
+                            <p class="card-text">Slim leather wallet with multiple card slots and cash compartment.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$40.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Leather Wallet', 40.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jackets Category Section -->
+    <section id="jackets" class="category-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Jackets</h2>
+                <p>Stay warm and stylish with our collection of jackets for every season.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card product-card h-100">
+                        <img src="images/denim.jpeg" class="card-img-top" alt="Denim Jacket">
+                        <div class="card-body">
+                            <h5 class="card-title">Denim Jacket</h5>
+                            <p class="card-text">Classic denim jacket for casual outings, durable and timeless.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$65.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Denim Jacket', 65.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card product-card h-100">
+                        <img src="images/bom.jpeg" class="card-img-top" alt="Bomber Jacket">
+                        <div class="card-body">
+                            <h5 class="card-title">Bomber Jacket</h5>
+                            <p class="card-text">Stylish bomber jacket with ribbed cuffs and waistband.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$85.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Bomber Jacket', 85.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card product-card h-100">
+                        <img src="images/winter.jpeg" class="card-img-top" alt="Parka">
+                        <div class="card-body">
+                            <h5 class="card-title">Winter Parka</h5>
+                            <p class="card-text">Warm parka with faux fur trim for extreme weather conditions.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$120.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Winter Parka', 120.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card product-card h-100">
+                        <img src="images/leather.jpeg" class="card-img-top" alt="Leather Jacket">
+                        <div class="card-body">
+                            <h5 class="card-title">Leather Jacket</h5>
+                            <p class="card-text">Premium leather jacket with zippered pockets and classic cut.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$200.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Leather Jacket', 200.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pants Category Section -->
+    <section id="pants" class="category-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Pants</h2>
+                <p>Find the perfect fit with our range of comfortable and stylish pants.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card product-card h-100">
+                        <img src="images/chino.jpeg" class="card-img-top" alt="Chino Pants">
+                        <div class="card-body">
+                            <h5 class="card-title">Chino Pants</h5>
+                            <p class="card-text">Versatile chinos perfect for both casual and business casual settings.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$45.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Chino Pants', 45.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card product-card h-100">
+                        <img src="images/slim.jpeg" class="card-img-top" alt="Jeans">
+                        <div class="card-body">
+                            <h5 class="card-title">Slim Fit Jeans</h5>
+                            <p class="card-text">Comfortable denim jeans with modern slim fit and stretch fabric.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$55.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Slim Fit Jeans', 55.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card product-card h-100">
+                        <img src="images/cargo.jpeg" class="card-img-top" alt="Cargo Pants">
+                        <div class="card-body">
+                            <h5 class="card-title">Cargo Pants</h5>
+                            <p class="card-text">Functional cargo pants with multiple pockets for practical wear.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$50.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Cargo Pants', 50.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card product-card h-100">
+                        <img src="images/dress.jpeg" class="card-img-top" alt="Dress Pants">
+                        <div class="card-body">
+                            <h5 class="card-title">Dress Pants</h5>
+                            <p class="card-text">Elegant dress pants for formal occasions, wrinkle-resistant fabric.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="price">$60.00</span>
+                                <button class="btn btn-add-to-cart" onclick="addToCart('Dress Pants', 60.00)">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/logo.png" alt="OffGrid Logo" class="footer-logo">
+                    <p><code>OffGrid </code> offers premium quality products with a focus on sustainability and customer satisfaction. We're committed to providing an exceptional shopping experience.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Categories</h5>
+                    <ul class="footer-links">
+                        <li><a href="men.html">Men's Collection</a></li>
+                        <li><a href="women.html">Women's Collection</a></li>
+                        <li><a href="kids.html">Kids' Collection</a></li>
+                        <li><a href="accessories.html">Accessories</a></li>
+                        <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-heading">Newsletter</h5>
+                    <p>Subscribe to our newsletter to receive updates on new products and special offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="form-control" placeholder="Your email address" required>
+                        <button class="btn" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 OffGrid. All rights reserved. | <a href="#" class="text-dark">Privacy Policy</a> | <a href="#" class="text-dark">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS for animations -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Cart functionality
+        let cart = [];
+        let cartCount = 0;
+
+        function addToCart(productName, price) {
+            cart.push({name: productName, price: price});
+            cartCount++;
+            updateCartCount();
+            
+            // Show notification
+            const notification = document.querySelector('.cart-notification');
+            notification.style.display = 'block';
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cartCount;
+        }
+
+        function viewCart() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+            } else {
+                let cartItems = 'Items in your cart:\n\n';
+                let total = 0;
+                
+                cart.forEach(item => {
+                    cartItems += `${item.name} - $${item.price.toFixed(2)}\n`;
+                    total += item.price;
+                });
+                
+                cartItems += `\nTotal: $${total.toFixed(2)}`;
+                alert(cartItems);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
